@@ -5,7 +5,7 @@ description: "Create names for Meta campaigns, ad sets and ads that reports and 
 
 # Meta Naming
 
-Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and the growth marketing toolkit, so results can be compared across platforms.
+Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit), [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit), so results can be compared across platforms.
 
 If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
 

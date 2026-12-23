@@ -9,6 +9,8 @@ Give one setting and one number, checked against what a customer is worth.
 
 Read `references/meta-facts.md`, sections 2 to 4, before stating any Meta rule.
 
+If Python cannot run here, say so, and do not make up what the script would print.
+
 If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
 
 ## Get the numbers
