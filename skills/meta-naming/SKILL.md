@@ -5,7 +5,7 @@ description: "Create names for Meta campaigns, ad sets and ads that reports and 
 
 # Meta Naming
 
-Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and the growth marketing toolkit, so results can be compared across platforms.
+Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit), [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit), so results can be compared across platforms.
 
 ## Campaign
 

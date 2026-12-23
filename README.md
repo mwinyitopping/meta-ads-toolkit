@@ -148,7 +148,9 @@ Where Meta's own pages disagree with each other, the facts file says so. If a de
 
 ## Works with the other toolkits
 
-Campaign names use the same format as [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and the LinkedIn Ads and growth marketing toolkits, so Google, LinkedIn and Meta can sit in one report. On Meta the name goes on the campaign, because that is where the budget is usually set.
+Campaign names use the same format as [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit), so Google, LinkedIn and Meta can sit in one report. On Meta the name goes on the campaign, because that is where the budget is usually set.
+
+[growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit) works across channels: it helps decide how much each one gets and whether it works.
 
 ## Limits
 
@@ -171,4 +173,4 @@ python3 tests/test_toolkit.py
 
 ## Author and license
 
-Made by Mwinyi Topping. Free to use, change and share under the [MIT license](LICENSE).
+Made by [Mwinyi Topping](https://github.com/mwinyitopping). Free to use, change and share under the [MIT license](LICENSE).
