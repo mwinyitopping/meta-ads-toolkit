@@ -1,0 +1,9 @@
+#!/bin/sh
+# Copies the shared files into each skill, so every skill works on its own.
+set -e
+cd "$(dirname "$0")"
+for skill in skills/*/; do
+  mkdir -p "${skill}references" "${skill}scripts"
+  cp shared/meta-facts.md "${skill}references/"
+  cp shared/meta_math.py "${skill}scripts/"
+done
