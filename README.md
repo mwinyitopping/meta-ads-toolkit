@@ -26,7 +26,7 @@ New here? Start with [Business setup](skills/business-setup/SKILL.md). You descr
 | Stage | Skill | Ask | You get |
 |-|-|-|-|
 | **Plan** | [Strategy](skills/meta-strategy/SKILL.md) | "We have 5,000 a month. Is Meta right for us?" | The most a customer can cost, the fewest campaigns that work, and dates to judge it |
-|  | [Conversion tracking](skills/meta-conversion-tracking/SKILL.md) | "Meta says 655 sales, the shop says 412" | Where the gap comes from, and how to fix it |
+|  | [Conversion tracking](skills/meta-conversion-tracking/SKILL.md) | "Meta says 655 sales, the shop says 412" | Where the gap comes from, and how to fix it. Includes [setup steps for form tools](shared/form-tools.md) such as HubSpot and Calendly |
 |  | [Audience planner](skills/meta-audience-planner/SKILL.md) | "Who should we target?" | What to limit, what to suggest, and what to say in the ad instead |
 |  | [Naming](skills/meta-naming/SKILL.md) | "Clean up these campaign names" | New names that match Google and LinkedIn, and what a rename breaks |
 |  | [Policy check](skills/meta-policy-check/SKILL.md) | "Why was this ad rejected?" | Rewritten ads, and data your pixel must not send |

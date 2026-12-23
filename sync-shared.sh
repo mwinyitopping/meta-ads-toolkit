@@ -8,3 +8,4 @@ for skill in skills/*/; do
   cp shared/meta-facts.md "${skill}references/"
   cp shared/meta_math.py "${skill}scripts/"
 done
+cp shared/form-tools.md skills/meta-conversion-tracking/references/
