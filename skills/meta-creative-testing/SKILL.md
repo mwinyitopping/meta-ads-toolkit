@@ -9,6 +9,8 @@ New ads should differ in the reason to buy, not in the button colour.
 
 Read `references/meta-facts.md`, section 7, before stating any Meta rule.
 
+If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
+
 ## If they ask which ad won
 
 ```

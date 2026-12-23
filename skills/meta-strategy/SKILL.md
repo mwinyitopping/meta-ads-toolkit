@@ -9,6 +9,8 @@ Start with whether it can pay. Then use the fewest campaigns that do the job.
 
 Read `references/meta-facts.md` before stating any Meta rule.
 
+If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
+
 ## Get the numbers
 
 ```

@@ -150,8 +150,24 @@ class Package(unittest.TestCase):
             self.assertTrue(text.startswith(f"---\nname: {path.parent.name}\n"), path)
             self.assertLessEqual(len(re.search(r"^description: (.*)$", text, re.M).group(1)), 1024)
             self.assertRegex(text, r'\ndescription: "[^"]+"\n', f"{path} needs a quoted description")
+            if path.parent.name == "business-setup":
+                continue
             for name in ("references/meta-facts.md", "scripts/meta_math.py"):
                 self.assertEqual((path.parent / name).read_text(), (ROOT / "shared" / Path(name).name).read_text())
+
+    def test_business_file(self):
+        """Every skill reads the business file with the same words, and only the setup skill writes it."""
+        lines = set()
+        for path in ROOT.glob("skills/*/SKILL.md"):
+            text = path.read_text(encoding="utf-8")
+            if path.parent.name == "business-setup":
+                self.assertEqual([p.name for p in path.parent.iterdir()], ["SKILL.md"])
+                continue
+            found = [line for line in text.split("\n") if "about-business.md" in line]
+            self.assertEqual(len(found), 1, path)
+            self.assertLess(text.index(found[0]), text.index("\n## "), path)
+            lines.add(found[0])
+        self.assertEqual(len(lines), 1)
 
     def test_downloads_and_samples_are_current(self):
         self.assertEqual(subprocess.run([sys.executable, str(ROOT / "build-zips.py"), "--check"]).returncode, 0)

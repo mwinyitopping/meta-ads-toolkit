@@ -21,6 +21,8 @@ Seventeen skills that help Claude plan, build, run and check ads on Facebook, In
 
 ## The skills
 
+New here? Start with [Business setup](skills/business-setup/SKILL.md). You describe the business once, and every skill below reads it. [How it works](#describe-your-business-once-optional).
+
 | Stage | Skill | Ask | You get |
 |-|-|-|-|
 | **Plan** | [Strategy](skills/meta-strategy/SKILL.md) | "We have 5,000 a month. Is Meta right for us?" | The most a customer can cost, the fewest campaigns that work, and dates to judge it |
@@ -60,7 +62,7 @@ Claude's help pages say plugins work on every plan. On a Team or Enterprise plan
 
 **Only want one skill?** Download it and upload it in the same place. If Claude refuses it there, use Customize, then Skills, then the plus button, then Create skill, then Upload a skill.
 
-[Strategy](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-strategy.zip) · [Conversion tracking](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-conversion-tracking.zip) · [Audience planner](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-audience-planner.zip) · [Naming](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-naming.zip) · [Policy check](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-policy-check.zip) · [Sales campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-sales-campaign.zip) · [Catalog ads](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-catalog-ads.zip) · [Leads campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-leads-campaign.zip) · [Messaging campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-messaging-campaign.zip) · [App campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-app-campaign.zip) · [Local and stores](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-local-stores.zip) · [Awareness and video](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-awareness-video.zip) · [Ad copy](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-ad-copy.zip) · [Budget and bidding](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-budget-and-bidding.zip) · [Creative testing](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-creative-testing.zip) · [Account audit](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-account-audit.zip) · [Incrementality test](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-incrementality-test.zip)
+[Strategy](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-strategy.zip) · [Conversion tracking](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-conversion-tracking.zip) · [Audience planner](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-audience-planner.zip) · [Naming](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-naming.zip) · [Policy check](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-policy-check.zip) · [Sales campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-sales-campaign.zip) · [Catalog ads](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-catalog-ads.zip) · [Leads campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-leads-campaign.zip) · [Messaging campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-messaging-campaign.zip) · [App campaign](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-app-campaign.zip) · [Local and stores](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-local-stores.zip) · [Awareness and video](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-awareness-video.zip) · [Ad copy](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-ad-copy.zip) · [Budget and bidding](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-budget-and-bidding.zip) · [Creative testing](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-creative-testing.zip) · [Account audit](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-account-audit.zip) · [Incrementality test](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/meta-incrementality-test.zip) · [Business setup](https://github.com/mwinyitopping/meta-ads-toolkit/raw/main/downloads/business-setup.zip)
 
 ### In Claude Code
 
@@ -73,7 +75,7 @@ This runs on your own computer, so you need Python 3.9 or newer there. Check wit
 
 ### Why does it mention Python?
 
-Each skill comes with a small calculator, written in Python. AI models can slip when they do statistics in their head. With the calculator, the same data gives the same numbers every time, and anyone can check how they were worked out.
+Every skill except Business setup comes with a small calculator, written in Python. AI models can slip when they do statistics in their head. With the calculator, the same data gives the same numbers every time, and anyone can check how they were worked out.
 
 Claude runs it for you. In the app it runs on Claude's side. The calculators work only on the files you give them, need nothing else installed, and never go online.
 
@@ -87,6 +89,15 @@ Claude runs it for you. In the app it runs on Claude's side. The calculators wor
 | One question | "Can I double the budget?" beats "analyze this" |
 
 Take out names, emails and phone numbers first.
+
+### Describe your business once (optional)
+
+Ask Claude: "Set up my business file." It asks a few questions and writes `about-business.md`, one page with what you sell, your margin, what a customer is worth, your goals and who approves budgets. Every skill here reads it, so you do not answer the same questions again. The same file works with [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit), [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit).
+
+- **In the Claude app,** a file does not follow you to the next chat. Download it, then attach it each time. Or create a [project](https://claude.ai/projects), add the file to its project knowledge, and start your chats there. After a change, replace the old copy. ([Claude's steps](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), read on 23 December 2026)
+- **In Claude Code,** it stays in your folder. Start Claude in that folder.
+
+What you say in the chat wins over the file, and Claude points out old figures. Keep passwords, customer names and contact details out of it. Anyone you share the file or the project with can read your margins.
 
 ### Can Claude connect to Meta Ads directly?
 
@@ -161,7 +172,7 @@ Campaign names use the same format as [google-ads-toolkit](https://github.com/mw
 
 Found a fact that is out of date? Open an issue with the link to Meta's page.
 
-Shared files live in `shared/`. Edit them there, then run:
+Shared files live in `shared/`. `skills/business-setup` and the line about `about-business.md` in each skill are the same in every toolkit, so change them everywhere or not at all. After an edit, run:
 
 ```
 ./sync-shared.sh
