@@ -9,6 +9,10 @@ Pick the approach by what you can measure: store sales matched to people, bookin
 
 Read `references/meta-facts.md`, sections 6 and 14, before stating any Meta rule.
 
+If Python cannot run here, say so, and do not make up what the script would print.
+
+If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
+
 ## Choose
 
 - **You sell online and in stores, and can send store sales with email or phone daily**: omnichannel ads. Check the share of store sales that carry contact details first. Meta only sees those, so scale up its results by hand only as an estimate and say so.

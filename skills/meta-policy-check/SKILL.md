@@ -9,6 +9,8 @@ Sort what they have into three: will likely be rejected, needs a change, fine. T
 
 Read `references/meta-facts.md`, section 10, before stating any Meta rule. It covers part of Meta's policies. For anything else, such as alcohol, gambling, medicines, crypto or a country's own law, open the page on transparency.meta.com or say you did not check it.
 
+If `about-business.md` is in the folder, the attachments or the project, read it first and do not ask for what it answers. What the user says or exports now wins over it: point out differences. Flag any figure you use from it that is undated, over 90 days old or for a past month. No file is fine.
+
 ## Check all four
 
 1. **Ad**: does it say or suggest something private about the reader? Is every claim provable? Images count as well as words.
