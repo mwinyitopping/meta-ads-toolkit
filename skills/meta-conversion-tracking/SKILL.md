@@ -1,6 +1,6 @@
 ---
 name: meta-conversion-tracking
-description: "Plan, check or fix conversion tracking for Meta Ads: Meta Pixel, Conversions API, event deduplication, match quality, CRM and offline events, attribution settings and incremental attribution. Use when Meta shows more or fewer sales than the store, GA4 or CRM, when events are doubled or missing, or when someone asks what to track or which attribution setting to use."
+description: "Plan, check or fix conversion tracking for Meta Ads: Meta Pixel, Conversions API, event deduplication, match quality, CRM and offline events, attribution settings and incremental attribution. Use when Meta shows more or fewer sales than the store, GA4 or CRM, when events are doubled or missing, or when someone asks what to track, which attribution setting to use, or how to connect HubSpot, Typeform, Calendly, Contact Form 7, WPForms or Marketo."
 ---
 
 # Meta Conversion Tracking
@@ -30,6 +30,7 @@ Compare by event ID or order ID for one day before changing anything. Say how la
 
 Write a table they can hand to a developer: event, when it fires, value and currency, `event_id` source, sent by pixel, API or both, and the test that proves it. Fire Purchase from the confirmed order, not from the thank you page alone. One event per campaign goal.
 
+- **Form or booking tool** (HubSpot, Typeform, Calendly, Contact Form 7, WPForms, Marketo Engage or another): give the steps for their tool from `references/form-tools.md`, with the links, one method per form, and the one submission check at the end of that file. Do not write tracking code for a tool that has a built-in connection.
 - Send customer details only with consent and hashed as Meta requires. Health, financial and other sensitive details must not be sent.
 - For long sales cycles, send CRM stages. The stage to bid on must be quick and frequent enough.
 
