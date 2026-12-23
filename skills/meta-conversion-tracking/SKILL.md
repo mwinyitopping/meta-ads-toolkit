@@ -1,6 +1,6 @@
 ---
 name: meta-conversion-tracking
-description: Plan, check or fix conversion tracking for Meta Ads: Meta Pixel, Conversions API, event deduplication, match quality, CRM and offline events, attribution settings and incremental attribution. Use when Meta shows more or fewer sales than the store, GA4 or CRM, when events are doubled or missing, or when someone asks what to track or which attribution setting to use.
+description: "Plan, check or fix conversion tracking for Meta Ads: Meta Pixel, Conversions API, event deduplication, match quality, CRM and offline events, attribution settings and incremental attribution. Use when Meta shows more or fewer sales than the store, GA4 or CRM, when events are doubled or missing, or when someone asks what to track or which attribution setting to use."
 ---
 
 # Meta Conversion Tracking
@@ -43,4 +43,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

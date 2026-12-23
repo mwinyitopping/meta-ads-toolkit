@@ -1,6 +1,6 @@
 ---
 name: meta-sales-campaign
-description: Plan, build or fix a Meta sales campaign for an online shop or any business that sells on its website: Advantage+ sales setup, conversion event, value or volume, new and existing customers, retargeting, promotions and structure. Use for Facebook or Instagram ecommerce campaigns, falling ROAS, or a question about Advantage+ sales campaigns.
+description: "Plan, build or fix a Meta sales campaign for an online shop or any business that sells on its website: Advantage+ sales setup, conversion event, value or volume, new and existing customers, retargeting, promotions and structure. Use for Facebook or Instagram ecommerce campaigns, falling ROAS, or a question about Advantage+ sales campaigns."
 ---
 
 # Meta Sales Campaign
@@ -40,4 +40,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

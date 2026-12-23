@@ -1,6 +1,6 @@
 ---
 name: meta-account-audit
-description: Audit a Meta Ads account (Facebook and Instagram) from an export or a description, and return what is wrong, what to do with each campaign and what to fix first. Use when someone asks to audit, review or diagnose Meta Ads, or asks why cost per result rose, why ads stopped spending or delivering, or whether to kill, keep or scale a campaign.
+description: "Audit a Meta Ads account (Facebook and Instagram) from an export or a description, and return what is wrong, what to do with each campaign and what to fix first. Use when someone asks to audit, review or diagnose Meta Ads, or asks why cost per result rose, why ads stopped spending or delivering, or whether to kill, keep or scale a campaign."
 ---
 
 # Meta Account Audit
@@ -30,7 +30,7 @@ python3 SKILL/scripts/meta_math.py read report.csv --target 40
 
 ## Decide per campaign
 
-Keep, fix, stop, or wait for data. Give the reason and the money at stake. Stopping something needs a home for its budget. Do not stop many things at once, or nobody will know what worked.
+Keep, fix, stop, or wait for data. Give the reason and the money at stake. Money from what you stop goes only where the **extra** sales will pay. If the best option is only at break-even, leave it unspent and say so. For retargeting and past customers, propose a small holdout before giving them more. Do not stop many things at once, or nobody will know what worked.
 
 ## Write the answer
 
@@ -40,4 +40,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

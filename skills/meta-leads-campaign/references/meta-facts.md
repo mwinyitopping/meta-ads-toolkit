@@ -1,6 +1,6 @@
 # Meta Ads facts, checked December 2026
 
-Every line here was read on a Meta page on 22 December 2026. Meta changes these pages without notice. If a decision depends on a line and today is more than 60 days after that date, open the link and check again.
+Every line here was read on a Meta page on 22 or 23 December 2026. Meta changes these pages without notice. If a decision depends on a line and today is more than 60 days after that date, open the link and check again.
 
 Labels used in this toolkit:
 
@@ -20,7 +20,7 @@ Labels used in this toolkit:
 Already in force:
 
 - Advantage+ shopping campaigns and Advantage+ app campaigns can no longer be created, copied or edited in their old form through the API (all versions since 19 May 2026). Advantage+ is now a state that Sales, App promotion and Leads campaigns can be in. [v25.0](https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version25.0)
-- The existing customer budget cap is not available for new Advantage+ campaigns. [Advantage+ campaigns](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-campaigns)
+- The existing customer budget cap is not available for new Advantage+ campaigns. Meta's way to copy it: two ad sets, one limited to your customer list and one that excludes it. [Advantage+ campaigns](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-campaigns)
 - 7-day view and 28-day view results are no longer returned by the Insights API since 12 January 2026. [2025 changes](https://developers.facebook.com/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2025)
 - US market reports use Comscore Markets instead of Nielsen DMAs since 22 June 2026. [2026 changes](https://developers.facebook.com/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2026)
 - Age and gender can be set on the creative instead of the ad set (creative audience pairing), in the API since 19 October 2026. [2026 changes](https://developers.facebook.com/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2026)
@@ -32,7 +32,7 @@ Already in force:
 
 - An ad set usually leaves the learning phase after about 50 results in the week after its last significant edit. Results are less stable and cost per result is usually higher during it. [Learning phase](https://www.facebook.com/business/help/112167992830700)
 - Shops ads need at least 17 website purchases and 5 purchases on Meta instead. [Learning phase](https://www.facebook.com/business/help/112167992830700)
-- **Learning limited** means the ad set is unlikely to reach about 50. Meta calls it a sign of an ineffective setup, not a penalty. Its fixes: combine ad sets, widen the audience, raise the budget, raise the bid or cost goal, or choose a more frequent event. [Learning limited](https://www.facebook.com/business/help/269269737396981)
+- **Learning limited** means the ad set is unlikely to reach about 50. Meta says it is not a penalty but a sign that the budget is not being spent effectively. Its fixes: combine ad sets, widen the audience, raise the budget, raise the bid or cost goal, or choose a more frequent event. [Learning limited](https://www.facebook.com/business/help/269269737396981)
 - Always restarts learning: a change to targeting, creative, optimization event or bid strategy, a new ad in the ad set, or a pause of 7 days or longer. [Significant edits](https://www.facebook.com/business/help/316478108955072)
 - May restart it, depending on size: budget, ad set spending limit, and the amount of a bid control, cost goal or ROAS goal. Meta's only examples are $100 to $101 (unlikely) and $100 to $1,000 (may). **Meta gives no percentage.** The common "20% rule" is not on that page. [Significant edits](https://www.facebook.com/business/help/316478108955072)
 - Adding an ad set to a campaign with a campaign budget does not restart the others. [Significant edits](https://www.facebook.com/business/help/316478108955072)
@@ -55,7 +55,7 @@ Already in force:
 | Highest volume | Most results for the full budget. No cost promise | Choose it when spending the full budget matters most |
 | Highest value | Most purchase value for the full budget | Run it for at least 2 weeks to find a ROAS to start from |
 | Cost per result goal | Aims for an average cost. May underspend | Works best at 50 to 100 or more results a week per ad set. Judge weekly averages. Wait 7 days after a change |
-| ROAS goal | Aims for an average return. May underspend | Same 50 to 100 a week. Start 10 to 20% below your average ROAS. Run 3 weeks before scaling. Move the goal by 5 to 10%, no more than once a week |
+| ROAS goal | Aims for an average return. May underspend | Same 50 to 100 a week. Start 10 to 20% below your average ROAS. Run 3 weeks before scaling. Move the goal by 5 to 10% at a time |
 | Bid cap | The most Meta may bid in one auction. It is not the cost you see in reports | For cost control, Meta points to cost per result goal |
 
 Sources: [Cost per result goal](https://www.facebook.com/business/help/272336376749096), [ROAS goal](https://www.facebook.com/business/help/288309751798466), [Bid cap](https://www.facebook.com/business/help/586282251886816)
@@ -66,11 +66,17 @@ Sources: [Cost per result goal](https://www.facebook.com/business/help/272336376
 ## 5. Advantage+ campaigns
 
 - Sales, App promotion and Leads campaigns start in the Advantage+ setup. It needs all three: campaign budget, Advantage+ audience and Advantage+ placements. Narrow one too far and the section shows Advantage+ off. Manual options stay available. [What turns it off](https://www.facebook.com/business/help/906206294602874), [API guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-campaigns)
-- Limits set at ad account level, such as a minimum age or countries you do not ship to, do not turn it off. [What turns it off](https://www.facebook.com/business/help/906206294602874)
+- Limits set at ad account level, such as a minimum age or countries you do not ship to, do not turn it off. Nor does raising the minimum age up to 25, or excluding a custom audience, in the ad set. [What turns it off](https://www.facebook.com/business/help/906206294602874)
 - Meta's published gains are Meta's own data. Never promise them:
   - Leads campaigns with Advantage+ on: 14% lower cost per lead and 10% lower cost per qualified lead on average, in early testing. [Leads](https://www.facebook.com/business/help/992035952809423)
   - Advantage+ audience: 14.8% lower cost per result for Awareness, 9.7% for Traffic, Engagement and Leads, 7.2% for Sales and App promotion. [Audience](https://www.facebook.com/business/help/273363992030035)
 - **Opportunity score** does not reflect actual or future performance. Meta says so itself. [Campaign budget](https://www.facebook.com/business/help/153514848493595)
+
+- **Things Meta can change without asking you again.** Decide each one on purpose:
+  - Automated rules can raise budgets, change bids and pause ads by themselves. Meta says to keep watching anyway. For budgets, choose the notification only. [Automated rules](https://www.facebook.com/business/help/1694779440789213)
+  - A campaign budget moves money between ad sets. The total does not change. [Campaign budget](https://www.facebook.com/business/help/153514848493595)
+  - Some creative enhancements, and Product showcase, may be on by default (sections 1 and 7).
+  - Opportunity score recommendations need someone to apply them. We found no Meta page that describes them applying themselves. [Recommendations](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/performance-recommendations)
 
 ## 6. Audiences
 
@@ -108,6 +114,8 @@ Sources: [Cost per result goal](https://www.facebook.com/business/help/272336376
 - To optimize for a CRM stage from instant forms, Meta asks for: at least 200 leads a month, uploads at least daily, a stage reached within 28 days of the lead, and a rate from lead to that stage between 1% and 40%. [CRM guide](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration)
 - Store Meta's 15 to 17 digit lead ID in the CRM. Send every stage, including the raw lead, at least 2 stages and preferably 3. Do not change the pixel later, because that restarts training. [CRM guide](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration), [FAQ](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration/faq)
 - Meta gives two training times: 2 to 4 weeks in the guide, 1 to 2 months in the FAQ. Plan for the longer one. Same two pages.
+- **Form types**: More volume (default), Higher intent (adds a review step) and Rich creative (brand colours, images, more text). Higher intent forms show only in the Facebook and Instagram feeds on mobile. [Form types](https://www.facebook.com/business/help/252352181957512)
+- **Phone verification** sends a one-time code by SMS or WhatsApp before the form can be sent. Landlines cannot pass. A verified number is not asked again for 180 days. Not available to businesses based in Iraq, Morocco, Nigeria, Pakistan, Sri Lanka or Uzbekistan. [Verification](https://www.facebook.com/business/help/898260175547909)
 
 ## 10. Policy
 
@@ -115,3 +123,56 @@ Sources: [Cost per result goal](https://www.facebook.com/business/help/272336376
 - The financial category is required for advertisers based in the United States or showing ads there, since 14 January 2025. Ads may be rejected without it. Credit ads also need it in Canada and parts of Europe. [Special Ad Categories](https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category)
 - Financial advertisers must verify their identity, and show authorization where a regulator requires it. Loans of 90 days or less, payday loans, binary options and contracts for difference cannot be advertised. In the United States, investment products need a verified broker or adviser. [Financial services](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/)
 - Review usually finishes within 24 hours, can take longer, and covers the landing page. Ads can be reviewed again after they go live. [Ad Standards](https://transparency.meta.com/policies/ad-standards/)
+- **Personal attributes**: an ad may not say or imply that you know the reader's race, religion, age, sexual orientation, gender identity, disability, health, vulnerable financial status, criminal record, union membership, voting status or name. "You" is fine without such an attribute. Meta's examples: "A service for teens" is allowed, "Are you 18 years old?" is not. [Personal attributes](https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/)
+- **Health, weight loss, supplements and cosmetic procedures**: target 18 and over. No negative statements about someone's appearance, no close-ups of pinched fat, no claim to cure an incurable disease such as diabetes, cancer or psoriasis. Claims about managing symptoms are not covered by that ban. Before and after images of cosmetic procedures are allowed for 18 and over. Fitness services, general food, make-up and teeth whitening are outside the age rule. Prescription weight loss products follow the separate drugs policy. [Health and wellness](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/), changed 22 July 2026
+- **Data you may not send to Meta** through the pixel, the Conversions API, audiences or URLs: health information, financial information such as income, credit or loan decisions, and other sensitive data. This includes the **names** of events, conversions and audiences, so "diabetes_quiz_done" breaks the rule by its name. [Prohibited information](https://www.facebook.com/business/help/361948878201809)
+- **Data source categories**: Meta may label a website or app as health and wellness, financial service, politics, religion and others. Some labels bring extra limits on data. When Meta asks, you have 60 days to confirm, and after that Meta applies the limits of whichever category has the most events in the dataset, until you confirm. Check it in Events Manager. [Categories](https://www.facebook.com/business/help/1402913027039332)
+- **Core setup** stops custom parameters and everything after the domain in a URL from being sent. Meta says it does not replace your own compliance. [Prohibited information](https://www.facebook.com/business/help/361948878201809)
+
+## 11. Catalogs
+
+- "Advantage+ catalog ads" are now called ads showing product media. Help pages use both names. [Required events](https://www.facebook.com/business/help/606577526529702)
+- The pixel must send ViewContent, AddToCart and Purchase, each with `content_ids` or `contents`. [Required events](https://www.facebook.com/business/help/606577526529702)
+- The product ID in the event must match the catalog `id` exactly. When `content_type` is `product_group`, send the group ID. [FAQ](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq)
+- **Catalog match rate**: aim above 75%, ideally above 90%. [Product recommendations](https://www.facebook.com/business/help/120193522268735)
+- Provide `id`, `title`, `description`, `availability`, `condition`, `price`, `link`, `image_link` and `brand`. Each ad item needs at least one of `gtin`, `mpn` or `brand`, or `identifier_exists` set to `no`. One currency per feed. Price looks like `7.99 USD`. [Catalog fields](https://developers.facebook.com/documentation/ads-commerce/catalog/reference)
+- A `sale_price` without `sale_price_effective_date` stays on until you remove it. [Catalog fields](https://developers.facebook.com/documentation/ads-commerce/catalog/reference)
+- Items marked out of stock stop serving. A new image needs a new URL. Images: JPEG or PNG, up to 8 MB, at least 500 x 500, no promo text on them. [FAQ](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq), [Images](https://www.facebook.com/business/help/686259348512056)
+- Meta recommends the largest product set possible, usually All products, and optimizing for purchase. A curated set can still show other products when that option is on. Turn it off if you must promote only the set. [Product recommendations](https://www.facebook.com/business/help/120193522268735)
+- Google Merchant Center feeds can be uploaded. Remove Google tracking from the `link` column first. [FAQ](https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-catalog-ads/faq)
+
+## 12. App promotion
+
+- **Goals**: app installs, link clicks, app events, or value of conversions. Value works only with the Purchase event and lowest cost bidding. [App goals](https://www.facebook.com/business/help/675259936395308)
+- With Advantage+ on you choose country, language and operating system. Gender, interests, included custom audiences and lookalikes are not available. Exclusions sit in the account's app settings. [App campaigns](https://www.facebook.com/business/help/309994246788275)
+- Meta suggests lowest cost without a bid cap, many creatives refreshed a few times a month, no changes during learning, and no two campaigns to the same audience at once. Up to 50 images or videos can be added at a time. [Best practices](https://www.facebook.com/business/help/711378409718185)
+- **iPhone (iOS 14 and later) with SKAdNetwork**: 9 campaigns per app, over up to 9 ad accounts, and 5 ad sets each. The attribution choice is Meta's Aggregated Event Measurement or Apple's SKAdNetwork. Do not add up installs or purchases across the two. [SKAdNetwork](https://developers.facebook.com/documentation/app-ads/SKAdNetwork-aem-and-limitations)
+
+## 13. Messages
+
+- Ads can open Messenger, Instagram or WhatsApp. With two or more chosen, Meta sends each person to the one where they are most likely to respond. [Click to message](https://www.facebook.com/business/ads/click-to-message-ads)
+- **Goals differ by objective**: conversations or leads through messaging under Engagement and Leads, purchases through messaging under Sales. "Leads through messaging" is still being rolled out in Engagement. [Goals](https://www.facebook.com/business/help/416997652473726)
+- **Purchases through messaging** needs purchase events sent to Meta: at least 5 in 30 days, by a messaging partner or by creating an order in the chat and marking it paid. The page describes this for Messenger. [Purchases](https://www.facebook.com/business/ads/click-to-message-ads/purchases-through-messaging)
+- Say in the ad that a click opens a chat, and set a greeting or an automatic reply. [Click to message](https://www.facebook.com/business/ads/click-to-message-ads)
+
+## 14. Stores
+
+- **Omnichannel ads** are a Sales campaign that optimizes for purchases on the website and in stores together. Purchase is the only event. Attribution is 7-day click and 1-day view. [Omnichannel ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/omnichannel-ads)
+- They need store purchases sent to Meta as offline events (`action_source` = `physical_store`) with value, currency and customer details. [Offline events](https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events)
+- Send them daily or faster. Data older than 3 days counts as stale. Meta scores this from 0 to 10 (offline data quality) and calls 8.5 or higher ready for omnichannel ads. Never send website sales as store sales. [Setup guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/best-practices/omni-optimal-setup-guide)
+- Meta's pages disagree on how late a store sale may arrive: 7 days on the offline events page, 62 days on the delay times page. Plan for 7. [Offline events](https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events), [Delay times](https://www.facebook.com/business/help/801591810609156)
+- **Store sets** target a radius around your stores, automatic or fixed, in one country. They need store Pages with locations and opening hours. In Awareness, turn on Store locations. The old Store traffic objective is gone. [Store sets](https://www.facebook.com/business/help/628699626139328), [Objectives](https://www.facebook.com/business/help/1438417719786914)
+
+## 15. Tests
+
+- **A/B test**: splits people evenly, so nobody sees both versions. 1 to 30 days, and Meta advises at least 7. Longer if customers take longer to buy. Same budget on both sides, one variable, and no other campaign to the same audience. Turning ads on and off by hand is not a test. [About](https://www.facebook.com/business/help/1738164643098669), [Best practices](https://www.facebook.com/business/help/290009911394576)
+- **Meta calls an A/B winner at 65% confidence or higher.** For lift tests it uses 90%. A winner at 65% is weak evidence. [Confidence](https://www.facebook.com/business/help/239549606692303)
+- Meta suggests an estimated power of 80% or more before you start. [Confidence](https://www.facebook.com/business/help/239549606692303)
+- **Conversion lift** keeps ads from a random holdout group, and the difference is what the ads caused. Meta suggests starting with one test over the whole account. Some tests show a minimum spend. [Experiments](https://www.facebook.com/business/help/2420136524735942)
+- Meta's developer page says Conversion Lift is currently limited and to ask your Meta representative. The help page does not mention that. Look in Experiments to see if you have it. [Lift study](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lift-studies)
+
+## 16. Awareness and video
+
+- **Awareness goals**: reach, impressions, ad recall lift, ThruPlay, or 2-second continuous views. Video views also sit under Engagement, with the ad as the conversion location. Traffic, Leads, App promotion and Sales do not optimize for views. [Objectives](https://www.facebook.com/business/help/1438417719786914), [Video views](https://www.facebook.com/business/help/1635030749917644)
+- **ThruPlay** counts a video played to the end or for at least 15 seconds. [ThruPlay](https://www.facebook.com/business/help/471190536725647)
+- **Ad recall lift** in reports is Meta's estimate, marked as in development. Compare it only between campaigns that run at the same time to the same kind of audience. A brand lift test measures it properly. [Ad recall lift](https://www.facebook.com/business/help/1029827880390718)

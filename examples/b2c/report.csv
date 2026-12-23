@@ -1,0 +1,5 @@
+Reporting starts,Reporting ends,Campaign name,Ad set name,Amount spent (USD),Results,Result type
+2026-11-01,2026-11-30,Sales | AdvPlus | Prospecting | US,Broad | Purchase,8400,236,Purchases
+2026-11-01,2026-11-30,Sales | Manual | Prospecting | US,Interests-Skincare | Purchase,2600,41,Purchases
+2026-11-01,2026-11-30,Sales | Manual | Retargeting | US,Visitors30d | Purchase,1900,118,Purchases
+2026-11-01,2026-11-30,Traffic | Manual | Prospecting | US,Broad | LinkClick,1500,3900,Link clicks

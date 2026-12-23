@@ -1,0 +1,14 @@
+{
+  "name": "meta-ads-toolkit",
+  "owner": {
+    "name": "Mwinyi Topping"
+  },
+  "description": "Seventeen Claude skills to plan, build, run and check Meta Ads on Facebook, Instagram, WhatsApp and Messenger.",
+  "plugins": [
+    {
+      "name": "meta-ads-toolkit",
+      "source": "./",
+      "description": "Strategy, tracking, audiences, naming, sales, leads, catalogs, apps, messages, stores, awareness, ad copy, creative tests, budgets, audit, incrementality and policy for Meta Ads."
+    }
+  ]
+}

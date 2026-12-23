@@ -1,11 +1,11 @@
 ---
 name: meta-naming
-description: Create names for Meta campaigns, ad sets and ads that reports and other tools can read, and a rename list for an existing account. Use when someone asks how to name Facebook or Instagram campaigns, standardize names, or line up Meta with Google Ads or LinkedIn reporting.
+description: "Create names for Meta campaigns, ad sets and ads that reports and other tools can read, and a rename list for an existing account. Use when someone asks how to name Facebook or Instagram campaigns, standardize names, or line up Meta with Google Ads or LinkedIn reporting."
 ---
 
 # Meta Naming
 
-Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit), so results can be compared across platforms.
+Meta does not require any format. This one is [House], and it matches [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit) and the growth marketing toolkit, so results can be compared across platforms.
 
 ## Campaign
 
@@ -16,9 +16,9 @@ Type | Mode | Segment | Market
 | Part | Values |
 |-|-|
 | Type | `Sales`, `Leads`, `App`, `Traffic`, `Engagement`, `Awareness` (Meta's objectives) |
-| Mode | `AdvPlus` (Advantage+ on), `Manual`, `Catalog`, `Forms`, `Website`, `Messages`, `Calls` |
+| Mode | `AdvPlus` (Advantage+ on), `Manual`, `Catalog`, `Forms`, `Website`, `Messages`, `Calls`, `Stores`, `Video` |
 | Segment | Shared by all platforms: `Prospecting`, `Retargeting`, `Brand`, or a product line. Join two with a hyphen: `Prospecting-Footwear` |
-| Market | Shared by all platforms: ISO country code (`US`, `GB`), a city or region, or `MultiMarket` |
+| Market | Shared by all platforms: ISO country code (`US`, `GB`), a city or region, two or three countries joined (`ES-PT`), or `MultiMarket` for more. Use one level for a client: do not mix `AE` and `Dubai` |
 
 Mode holds the one fact that matters most when comparing. For leads that is where the lead is given. For sales it is catalog, Advantage+ or manual. Example: `Sales | AdvPlus | Prospecting | US`.
 
@@ -35,8 +35,10 @@ Name the angle in plain words. It is the part people will want to add up later.
 
 ## Rules
 
+- Mark anything you had to guess as `TBC` in the name and list it. Do not fill it in quietly.
 - No budgets or targets in names. They go stale.
 - Use `GB`, not `UK`. One spelling for each value.
+- If a rule or a report acts on a word in a name, the new name must keep that behaviour, or say exactly what to change first. An automated rule that pauses or raises budgets comes first.
 - Give the finished names and a table of old name, new name and what reads it. Before renaming, check dashboards, automated rules and URL parameters that insert the campaign name. Keep the campaign ID with both names so it can be reversed.
 - If they already have a consistent system, extend it. Do not replace it.
 
@@ -48,4 +50,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

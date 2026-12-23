@@ -1,6 +1,6 @@
 ---
 name: meta-creative-testing
-description: Plan Meta ad creative and creative tests, and read the results: what to test first, how many ads a budget can judge, briefs and ad copy for Facebook and Instagram, whether a winner is real, and what to do about ad fatigue. Use when someone asks for Meta, Facebook or Instagram ad ideas, copy, hooks or briefs, asks which ad won, or says their ads are worn out.
+description: "Plan Meta ad creative and creative tests, and read the results: what to test first, how many ads a budget can judge, briefs and ad copy for Facebook and Instagram, whether a winner is real, and what to do about ad fatigue. Use when someone asks for Meta, Facebook or Instagram ad ideas, copy, hooks or briefs, asks which ad won, or says their ads are worn out."
 ---
 
 # Meta Creative Testing
@@ -16,7 +16,7 @@ python3 SKILL/scripts/meta_math.py read ads.csv --target 40
 python3 SKILL/scripts/meta_math.py compare --a-spend 900 --a-results 31 --b-spend 880 --b-results 19
 ```
 
-`SKILL` is this folder. Compare on the result that pays, not on click rate. Meta chooses who sees each ad in an ad set, so an ad with little spend was not proven bad, and one with most of the spend was not proven best. When a decision is expensive, use Meta's A/B test, which splits people evenly. If you pick the best of many ads, expect its cost to rise later, because part of the lead was luck.
+`SKILL` is this folder. Compare on the result that pays, not on click rate. Meta chooses who sees each ad in an ad set, so an ad with little spend was not proven bad, and one with most of the spend was not proven best. When a decision is expensive, use Meta's A/B test, which splits people evenly. Its 65% confidence for a winner is a low bar, so ask for more before a costly choice. For a promising ad with few results, plan a fair try: its own fixed budget or an A/B test, enough money for about 20 results at the most they can pay, and the cost at which it stops or wins. If you pick the best of many ads, expect its cost to rise later, because part of the lead was luck.
 
 ## If they ask what to test
 
@@ -46,4 +46,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

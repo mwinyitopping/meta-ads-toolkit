@@ -1,6 +1,6 @@
 ---
 name: meta-audience-planner
-description: Decide who Meta Ads should reach and leave out: Advantage+ audience, controls and suggestions, custom and lookalike audiences, retargeting, excluding customers, local areas, B2B targeting and Special Ad Categories. Use for any Meta, Facebook or Instagram targeting or audience question.
+description: "Decide who Meta Ads should reach and leave out: Advantage+ audience, controls and suggestions, custom and lookalike audiences, retargeting, excluding customers, local areas, B2B targeting and Special Ad Categories. Use for any Meta, Facebook or Instagram targeting or audience question."
 ---
 
 # Meta Audience Planner
@@ -25,6 +25,8 @@ Sort every audience wish into one of three:
 - **B2B**: upload customer and open deal lists as suggestions, exclude current customers, and expect waste. Compare on cost per qualified lead.
 - **Housing, jobs, finance**: most of these options are gone. Plan with location, creative and form.
 
+Use as few ad sets as will do the job, usually one. Give the most a qualified lead or a purchase can cost, so they can tell if the audience works. For uploaded lists, say what consent or legal check applies.
+
 Hand back a table with setting, value, control or suggestion, and why.
 
 ## Write the answer
@@ -35,4 +37,5 @@ You already know Meta Ads well. The facts file and the script are here so that r
 - Give every claim in the request a verdict. Say what an agency, a colleague or Ads Manager got wrong, and why.
 - Mark platform rules **[Meta]** with the link, and working rules **[House]**. If the facts file does not have it, say you did not check it.
 - Say what the data cannot show, in a short list near the end. State the assumptions you made instead of stopping to ask.
+- Any budget or bid change is a proposal for a person to approve and make.
 - Leave out script names, checks that passed and advice they did not need. 400 to 700 words is usual, not counting copy or tables they will paste.

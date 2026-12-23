@@ -5,6 +5,11 @@
   python3 meta_math.py plan --monthly 9000 --cost 45
   python3 meta_math.py read report.csv [--target 40] [--days 30]
   python3 meta_math.py compare --a-spend 900 --a-results 31 --b-spend 880 --b-results 19
+  python3 meta_math.py pace --budget 9000 --spent 4200 --day 14 --days 31 [--daily 300]
+  python3 meta_math.py lift-plan --weekly 400 --holdout 0.1 --lift 0.1
+  python3 meta_math.py lift-read --test-people 900000 --test-buyers 2100 --holdout-people 100000 --holdout-buyers 205 [--spend 30000 --profit 44]
+
+It only prints numbers. It never connects to an account or changes a budget.
 
 Edit the copy in shared/, then run ./sync-shared.sh.
 """
@@ -27,6 +32,7 @@ COLUMNS = {
     "results": ("results", "result", "purchases", "leads", "conversions"),
     "start": ("reporting starts",),
     "end": ("reporting ends",),
+    "type": ("result type", "result indicator"),
 }
 
 
@@ -98,6 +104,9 @@ def limit(args):
             print("No cost per lead can pay at this close rate.")
             return
         print(f"Break-even cost per lead: {per_lead:.2f}")
+        for part, share in (("half", 2), ("a third", 3)):
+            worse = args.deal * args.margin * args.close_rate / share - args.lead_cost
+            print(f"  if {part} as many close: {worse:.2f}" if worse > 0 else f"  if {part} as many close: no cost can pay")
     print("At break-even the ads make no profit, so set the target below it.")
 
 
@@ -168,13 +177,18 @@ def read(args):
     rows, found = load(args.file)
     days = period(rows, found, args.days)
     level = next(k for k in ("ad", "adset", "campaign") if k in found)
-    totals = {}
+    totals, types = {}, {}
     for row in rows:
         parts = [(row.get(found[k]) or "").strip() for k in ("campaign", "adset", "ad") if k in found]
         if not parts[-1]:
             continue  # Ads Manager adds a total row with no name
-        spend, results = totals.get(tuple(parts), (0.0, 0.0))
-        totals[tuple(parts)] = (spend + number(row[found["spend"]]), results + number(row[found["results"]]))
+        kind = (row.get(found["type"]) or "").strip() if "type" in found else ""
+        parts = tuple(parts) + ((kind,) if kind else ())
+        spend, results = totals.get(parts, (0.0, 0.0))
+        totals[parts] = (spend + number(row[found["spend"]]), results + number(row[found["results"]]))
+        if kind:
+            types[kind] = types.get(kind, 0) + number(row[found["spend"]])
+    main_type = max(types, key=types.get) if types else ""
     print(f"{len(totals)} rows at {level} level over {days} days. Ranges are 90% ranges.")
     all_spend = all_results = 0
     for name, (spend, results) in sorted(totals.items(), key=lambda x: -x[1][0]):
@@ -187,14 +201,18 @@ def read(args):
         if level == "adset":
             weekly = results * 7 / days
             line += f", {weekly:.1f} results a week" + ("" if weekly >= LEARNING else f", under {LEARNING}")
-        if args.target and spend:
+        if len(types) > 1 and name[-1] != main_type:
+            line += ", a different result, so not judged against the others"
+        elif args.target and spend:
             line += ", " + ("clearly over target" if low > args.target
                             else "clearly under target" if high < args.target
                             else "too close or too little data to call against target")
         print(line)
-    if all_results:
+    if len(types) > 1:
+        print(f"Total spent {all_spend:.2f}. Results are not added up, because the rows count different things.")
+    elif all_results:
         print(f"Total: spent {all_spend:.2f}, {all_results:.0f} results, cost {all_spend / all_results:.2f}")
-    print("Results are what Meta reports. If rows count different result types, do not add or compare them.")
+    print("Results are what Meta reports." + ("" if types else " If rows count different result types, do not add or compare them."))
 
 
 def show_compare(args):
@@ -209,6 +227,76 @@ def show_compare(args):
     print(f"Chance of a gap this large from luck alone: {p:.1%}")
     print("Reading: " + ("unlikely to be luck." if p < 0.05 else "could be luck. Do not call a winner."))
     print("In a normal ad set Meta chooses who sees each ad, so this is a hint. Only an A/B test splits people evenly.")
+
+
+def pace(args):
+    if not 1 <= args.day < args.days:
+        raise InputError("--day is the last full day in the period and must be below --days")
+    left_days, left = args.days - args.day, args.budget - args.spent
+    average = args.spent / args.day
+    daily = args.daily or average
+    end = args.spent + daily * left_days
+    print(f"Spent {args.spent:.2f} of {args.budget:.2f} ({args.spent / args.budget:.0%}) with {args.day / args.days:.0%} of the period gone")
+    print(f"Average so far: {average:.2f} a day. At {daily:.2f} a day it ends at {end:.2f}, {end - args.budget:+.2f} against budget")
+    if left <= 0:
+        print("The budget is already used up. Any more spend is over budget.")
+        return
+    need = left / left_days
+    print(f"To land on budget: {need:.2f} a day for the {left_days} days left, {need / daily - 1:+.0%}")
+    print(f"At that daily budget Meta may spend up to {need * 1.75:.2f} on one day")
+    if args.daily and average < args.daily * 0.9:
+        print(f"Spend is running at {average / args.daily:.0%} of the current daily budget. If something else holds spend back, a higher budget will not fix it.")
+    print("A person decides on and makes any budget change.")
+
+
+Z_90, Z_POWER = 1.645, 0.842  # 90% confidence as Meta uses for lift, 80% power
+
+
+def lift_plan(args):
+    if not 0 < args.holdout < 1:
+        raise InputError("--holdout is a share, such as 0.1 for 10%")
+    def total(lift):
+        """Buyers needed in both groups to see this lift, from the error of a log ratio."""
+        error = (math.log(1 + lift) / (Z_90 + Z_POWER)) ** 2
+        base = (1 / ((1 - args.holdout) * (1 + lift)) + 1 / args.holdout) / error
+        return base * ((1 - args.holdout) * (1 + lift) + args.holdout)
+    need = total(args.lift)
+    print(f"To see a {args.lift:.0%} lift with a {args.holdout:.0%} holdout: about {need:,.0f} buyers in the test, {need / args.weekly:.1f} weeks at {args.weekly:,.0f} a week")
+    print("(90% confidence, 80% chance of seeing it. Buyers means everyone who bought in the targeted audience, with or without an ad.)")
+    for weeks in (2, 4, 8):
+        seen = solve(lambda x: total(x) - args.weekly * weeks, 1e-4, 20)
+        print(f"  {weeks} weeks can show a lift of about {seen:.0%} or more")
+    print(f"The holdout gives up the ads' effect on {args.holdout:.0%} of people while it runs.")
+
+
+def lift_read(args):
+    if min(args.test_buyers, args.holdout_buyers) < 1:
+        raise InputError("both groups need at least one buyer")
+    if args.test_buyers > args.test_people or args.holdout_buyers > args.holdout_people:
+        raise InputError("a group cannot have more buyers than people. Count people who bought, not orders")
+    scale = args.test_people / args.holdout_people
+    expected = args.holdout_buyers * scale
+    ratio = args.test_buyers / expected
+    error = math.sqrt(1 / args.test_buyers + 1 / args.holdout_buyers)
+    low, high = (ratio * math.exp(sign * Z_90 * error) for sign in (-1, 1))
+    extra = [args.test_buyers * (1 - 1 / r) for r in (low, ratio, high)]
+    print(f"Without ads the test group would have had about {expected:,.0f} buyers. It had {args.test_buyers:,}.")
+    print(f"Caused by ads: {extra[1]:,.0f} buyers (90% range {extra[0]:,.0f} to {extra[2]:,.0f}), a lift of {ratio - 1:.1%} (range {low - 1:.1%} to {high - 1:.1%})")
+    if min(args.test_buyers, args.holdout_buyers) < 20:
+        print("One group has under 20 buyers, so treat the range as rough.")
+    if low <= 1 <= high:
+        print("Reading: the range includes zero. This does not show that the ads work, or that they do not.")
+    else:
+        print("Reading: " + ("the ads caused extra buyers." if low > 1 else "fewer people bought with ads. Check the setup first."))
+    if args.spend:
+        best = args.spend / extra[2] if extra[2] > 0 else math.inf
+        worst = args.spend / extra[0] if extra[0] > 0 else math.inf
+        middle = f"{args.spend / extra[1]:.2f}" if extra[1] > 0 else "none"
+        text = lambda v: "no limit" if math.isinf(v) else f"{v:.2f}"
+        print(f"Cost per extra buyer: {middle} (range {text(best)} to {text(worst)})")
+        if args.profit:
+            print(f"To break even: {args.spend / args.profit:,.0f} extra buyers, a lift of {args.spend / args.profit / expected:.0%}")
+            print(f"Against {args.profit:.2f} profit per buyer: " + ("pays back" if worst < args.profit else "loses money" if best > args.profit else "not settled, the range covers both"))
 
 
 def positive(text):
@@ -239,6 +327,20 @@ def main():
         c.add_argument(f"--{side}-spend", type=float, required=True)
         c.add_argument(f"--{side}-results", type=int, required=True)
     c.set_defaults(run=show_compare)
+    c = sub.add_parser("pace", help="will spend land on budget?")
+    c.add_argument("--budget", type=positive, required=True), c.add_argument("--spent", type=positive, required=True)
+    c.add_argument("--day", type=int, required=True, help="full days gone"), c.add_argument("--days", type=int, required=True)
+    c.add_argument("--daily", type=positive, help="current daily budget")
+    c.set_defaults(run=pace)
+    c = sub.add_parser("lift-plan", help="how long a holdout test needs")
+    c.add_argument("--weekly", type=positive, required=True, help="buyers a week in the whole targeted audience")
+    c.add_argument("--holdout", type=positive, default=0.1), c.add_argument("--lift", type=positive, default=0.1)
+    c.set_defaults(run=lift_plan)
+    c = sub.add_parser("lift-read", help="read a holdout test")
+    for name in ("test", "holdout"):
+        c.add_argument(f"--{name}-people", type=int, required=True), c.add_argument(f"--{name}-buyers", type=int, required=True)
+    c.add_argument("--spend", type=positive), c.add_argument("--profit", type=positive)
+    c.set_defaults(run=lift_read)
     args = parser.parse_args()
     try:
         args.run(args)
