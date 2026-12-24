@@ -35,6 +35,8 @@ Ad:      Angle | Format | Version    SlowReports | Video | v1
 
 Name the angle in plain words. It is the part people will want to add up later.
 
+If the same idea runs in several channels, give it one ID and put it last in the ad name: `SlowReports | Video | v1 | idea014`. The other names stay as they are. `references/campaign-id.md` has the link, form and CRM steps. Offer it when they ask which idea brings customers, not every time.
+
 ## Rules
 
 - Mark anything you had to guess as `TBC` in the name and list it. Do not fill it in quietly.

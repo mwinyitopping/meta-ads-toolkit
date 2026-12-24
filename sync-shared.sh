@@ -9,3 +9,6 @@ for skill in skills/*/; do
   cp shared/meta_math.py "${skill}scripts/"
 done
 cp shared/form-tools.md skills/meta-conversion-tracking/references/
+for name in meta-conversion-tracking meta-naming; do
+  cp shared/campaign-id.md "skills/$name/references/"
+done

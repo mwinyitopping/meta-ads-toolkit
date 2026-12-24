@@ -155,6 +155,11 @@ class Package(unittest.TestCase):
             for name in ("references/meta-facts.md", "scripts/meta_math.py"):
                 self.assertEqual((path.parent / name).read_text(), (ROOT / "shared" / Path(name).name).read_text())
 
+    def test_campaign_id_page(self):
+        text = (ROOT / "shared/campaign-id.md").read_text(encoding="utf-8")
+        for name in ("meta-conversion-tracking", "meta-naming"):
+            self.assertEqual((ROOT / "skills" / name / "references/campaign-id.md").read_text(encoding="utf-8"), text, name)
+
     def test_form_tools_copy_and_sources(self):
         """The guide sits in the tracking skill, and its links are the tools' and platforms' own pages."""
         import re
