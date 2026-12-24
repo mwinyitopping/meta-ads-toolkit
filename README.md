@@ -28,7 +28,7 @@ New here? Start with [Business setup](skills/business-setup/SKILL.md). You descr
 | **Plan** | [Strategy](skills/meta-strategy/SKILL.md) | "We have 5,000 a month. Is Meta right for us?" | The most a customer can cost, the fewest campaigns that work, and dates to judge it |
 |  | [Conversion tracking](skills/meta-conversion-tracking/SKILL.md) | "Meta says 655 sales, the shop says 412" | Where the gap comes from, and how to fix it. Includes [setup steps for form tools](shared/form-tools.md) such as HubSpot and Calendly |
 |  | [Audience planner](skills/meta-audience-planner/SKILL.md) | "Who should we target?" | What to limit, what to suggest, and what to say in the ad instead |
-|  | [Naming](skills/meta-naming/SKILL.md) | "Clean up these campaign names" | New names that match Google and LinkedIn, and what a rename breaks |
+|  | [Naming](skills/meta-naming/SKILL.md) | "Clean up these campaign names" | New names that match Google and LinkedIn, what a rename breaks, and [one ID per idea](shared/campaign-id.md) from ad to CRM |
 |  | [Policy check](skills/meta-policy-check/SKILL.md) | "Why was this ad rejected?" | Rewritten ads, and data your pixel must not send |
 | **Build** | [Sales campaign](skills/meta-sales-campaign/SKILL.md) | "ROAS fell. Should we turn off Advantage+?" | The cause, and a setup built on profit |
 |  | [Catalog ads](skills/meta-catalog-ads/SKILL.md) | "Our product ads show the wrong items" | A list of feed errors, the match rate and why IDs do not match |
@@ -150,7 +150,7 @@ Take out names, emails and phone numbers first.
 
 ### Describe your business once (optional)
 
-Ask Claude: "Set up my business file." It asks a few questions and writes `about-business.md`, one page with what you sell, your margin, what a customer is worth, your goals and who approves budgets. Every skill here reads it, so you do not answer the same questions again. The same file works with [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit), [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit).
+Ask Claude: "Set up my business file." It asks a few questions and writes `about-business.md`, one page with what you sell, your margin, what a customer is worth, your goals, who approves budgets, and examples you liked and rejected. Every skill here reads it, so you do not answer the same questions again. The same file works with [google-ads-toolkit](https://github.com/mwinyitopping/google-ads-toolkit), [linkedin-ads-toolkit](https://github.com/mwinyitopping/linkedin-ads-toolkit) and [growth-marketing-toolkit](https://github.com/mwinyitopping/growth-marketing-toolkit).
 
 - **In the Claude app,** a file does not follow you to the next chat. Download it, then attach it each time. Or create a [project](https://claude.ai/projects), add the file to its project knowledge, and start your chats there. After a change, replace the old copy. ([Claude's steps](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects), read on 23 December 2026)
 - **In Claude Code,** it stays in your folder. Start Claude in that folder.
@@ -232,7 +232,7 @@ Campaign names use the same format as [google-ads-toolkit](https://github.com/mw
 
 Found a fact that is out of date? Open an issue with the link to Meta's page.
 
-Shared files live in `shared/`. `skills/business-setup` and the line about `about-business.md` in each skill are the same in every toolkit, so change them everywhere or not at all. After an edit, run:
+Shared files live in `shared/`. `skills/business-setup`, `shared/campaign-id.md` and the line about `about-business.md` in each skill are the same in every toolkit, so change them everywhere or not at all. After an edit, run:
 
 ```
 ./sync-shared.sh
