@@ -3,7 +3,7 @@
   "owner": {
     "name": "Mwinyi Topping"
   },
-  "description": "Seventeen Claude skills to plan, build, run and check Meta Ads on Facebook, Instagram, WhatsApp and Messenger.",
+  "description": "Seventeen skills to plan, build, run and check Meta Ads on Facebook, Instagram, WhatsApp and Messenger.",
   "plugins": [
     {
       "name": "meta-ads-toolkit",
